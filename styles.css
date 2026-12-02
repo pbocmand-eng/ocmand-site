@@ -514,3 +514,15 @@ dialog.lb::backdrop{background:#050e20;}
 .mt-s{margin-top:20px;} .mt-m{margin-top:36px;} .mt-l{margin-top:clamp(48px,6vw,80px);}
 .center-404{min-height:56vh;display:grid;align-content:center;}
 @media print{.site-header,.cta,.site-footer{display:none;}}
+/* Featured project: site photos strip */
+.feature .onsite{padding-top:clamp(48px,6vw,80px);}
+.feature .onsite .kicker{margin-bottom:20px;}
+.work.quarters{column-gap:clamp(16px,2vw,24px);row-gap:36px;}
+.work.quarters .shot{grid-column:span 3;}
+.work.quarters .frame{aspect-ratio:4/3;}
+.work.quarters .tb{position:static;width:100%;margin-top:-1px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);}
+.work.quarters .tb div:nth-child(2){display:none;}
+.work.quarters .tb dd{white-space:normal;}
+@media(max-width:1100px){.work.quarters .shot{grid-column:span 6;}}
+@media(max-width:640px){.work.quarters .shot{grid-column:span 12;}}
+.work.quarters .tb div:nth-child(3){display:block;}

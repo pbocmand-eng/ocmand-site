@@ -12,7 +12,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 PREVIEW=os.environ.get('PREVIEW')=='1'            # click-through preview build, made by make_preview.py
 OUT=os.environ.get('OUT') or ROOT
 if PREVIEW and os.path.abspath(OUT)==ROOT: raise SystemExit('A preview build needs its own folder - run _source/make_preview.py instead.')
-LASTMOD='2026-11-16'                               # sitemap date - bump when page content changes
+LASTMOD='2026-12-01'                               # sitemap date - bump when page content changes
 HOME='index.html' if PREVIEW else './'
 DL='https://developinglafayette.com/wp/bangkok-thai-to-anchor-new-center-on-johnston-street/'
 SITE='https://ocmandconstruction.com'
@@ -147,6 +147,11 @@ PILLARS_HOME=[('Quality','We hold every project to a high standard and review th
       ('Safety','A safe job site protects everyone. Safety is a priority on every project we build.'),
       ('Communication','Owners and architects are kept informed from the first meeting through final completion.')]
 def pillars(items): return cols3(items).replace('class="cols3"','class="cols3 four"')
+# Ocmand's own site photos of the featured project, in build order: number, stage, description for screen readers
+ONSITE=[(15,'Slab placement','Concrete pump boom over the building pad at dusk during the slab pour'),
+        (16,'Building slab','Finished concrete building slab with edge forms and plumbing stub-ups'),
+        (17,'Paving forms','Steel and wood forms set for concrete paving along the street'),
+        (18,'Paving reinforcing','Reinforcing steel on chairs over the paving base, ready for concrete')]
 def feature():
     return f'''<section class="feature">
 <figure class="render" data-reveal><picture><source media="(max-width:700px)" srcset="bangkok-thai-rendering-m.jpg"><img src="bangkok-thai-rendering.jpg" srcset="bangkok-thai-rendering-1200.jpg 1200w, bangkok-thai-rendering.jpg 2400w" sizes="100vw" width="2400" height="571" alt="Architectural rendering of the Bangkok Thai restaurant and retail center" loading="lazy" decoding="async"></picture><figcaption>Rendering: Boudreaux Hoffpauir &amp; Associates</figcaption></figure>
@@ -155,7 +160,9 @@ def feature():
   <p class="lede">A new restaurant and retail center in Lafayette, anchored by Bangkok Thai. Ocmand Construction is the general contractor for the project, from site work through the finished restaurant.</p>
   <p><a class="link" href="{DL}" target="_blank" rel="noopener">Read the coverage on Developing Lafayette</a></p></div>
   <dl class="facts on-dark" data-reveal style="--d:.1s"><div><dt>Location</dt><dd>101 Gerald Drive, Lafayette, Louisiana</dd></div><div><dt>Size</dt><dd>9,660 square feet</dd></div><div><dt>Type</dt><dd>New restaurant and retail center</dd></div><div><dt>Architect</dt><dd>Boudreaux Hoffpauir &amp; Associates</dd></div><div><dt>Contractor</dt><dd>Ocmand Construction Co., LLC</dd></div></dl>
-</div></div></section>'''
+</div>
+<div class="wrap onsite"><p class="kicker" data-reveal>On site</p><div class="work quarters">{''.join(f'<figure class="shot" data-reveal style="--d:{i*.06:.2f}s"><div class="frame">{img(n,alt,"(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw")}</div>{tb("Bangkok Thai","Lafayette, LA",typ)}</figure>' for i,(n,typ,alt) in enumerate(ONSITE))}</div></div>
+</div></section>'''
 home=f'''<section class="hero">
   <div class="hero-bg">{img(11,"","100vw",lazy=False)}</div>
   <div class="wrap">
