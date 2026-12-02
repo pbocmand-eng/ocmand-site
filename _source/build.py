@@ -19,6 +19,9 @@ SITE='https://ocmandconstruction.com'
 MAIL='jobs@ocmandconstruction.com'
 GA='''<script async src="https://www.googletagmanager.com/gtag/js?id=G-M17NYKK31T"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-M17NYKK31T');</script>'''
+import hashlib
+def ver(f): return hashlib.md5(open(os.path.join(ROOT,f),'rb').read()).hexdigest()[:8]
+CSSV,JSV=ver('styles.css'),ver('site.js')          # changes whenever the file changes, so browsers never keep an old copy
 DIM={1:(1600,1600),5:(1200,1600),6:(1200,1600)}
 def img(n,alt,sizes='(max-width:900px) 100vw, 50vw',lazy=True):
     w,h=DIM.get(n,(1600,1200)); f=f'project-{n:02d}'
@@ -76,7 +79,7 @@ FOOT=f'''<footer class="site-footer">
   </div>
   <div class="wrap"><div class="bottom"><span>&copy; <span data-year>2026</span> Ocmand Construction Company, L.L.C.</span><span>Louisiana Contractor License No. 37723</span></div></div>
 </footer>
-<script src="site.js" defer></script>
+<script src="site.js?v={JSV}" defer></script>
 </body></html>'''
 def page(fname,title,desc,body,cur=None,schema=''):
     slug='' if fname=='index.html' else fname[:-5]
@@ -95,7 +98,7 @@ def page(fname,title,desc,body,cur=None,schema=''):
 <meta name="theme-color" content="#0c2148">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={CSSV}">
 <script>document.documentElement.classList.add('js')</script>
 {GA}
 {schema}
